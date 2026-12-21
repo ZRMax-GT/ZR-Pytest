@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.pytest_cache/
+logs/
+report/
+.screenshots/
+draft_*/
+.env
+*.db
+

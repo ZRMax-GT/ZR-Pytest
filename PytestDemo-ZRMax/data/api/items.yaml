@@ -1,0 +1,63 @@
+# data/api/items.yaml
+create:                         # C1
+  method: POST
+  path: /api/items
+  auth: true
+  body:
+    required: [name, price]
+
+batch_create:                   # C2，items 长度 1~50
+  method: POST
+  path: /api/items/batch
+  auth: true
+  body:
+    required: [items]
+
+list:                           # C3，query: page/page_size/keyword/category
+  method: GET
+  path: /api/items
+  auth: false
+  query:
+    - page          # int ≥1，默认 1
+    - page_size     # 1~200，超上限压回 100
+    - keyword       # ≤50 字，模糊匹配 name/description
+    - category      # 枚举外 422
+
+meta_categories:                # C4
+  method: GET
+  path: /api/items/meta/categories
+  auth: false
+
+meta_summary:                   # C5
+  method: GET
+  path: /api/items/meta/summary
+  auth: false
+
+get:                            # C6，path 参数 item_id（非整数 422，不存在 404）
+  method: GET
+  path: /api/items/{item_id}
+  auth: false
+  path_params: [item_id]
+
+replace:                        # C7 全量替换，必须给齐 name+price
+  method: PUT
+  path: /api/items/{item_id}
+  auth: true
+  path_params: [item_id]
+  body:
+    required: [name, price]
+
+update:                         # C8 局部更新，空 body/全 null → 400
+  method: PATCH
+  path: /api/items/{item_id}
+  auth: true
+  path_params: [item_id]
+  body:
+    required: []                # 字段全可选
+
+delete:                         # C9，成功 204；重复删除 404
+  method: DELETE
+  path: /api/items/{item_id}
+  auth: true
+  path_params: [item_id]
+  no_body: true

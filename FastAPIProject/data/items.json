@@ -1,0 +1,115 @@
+{
+  "next_id": 13,
+  "items": [
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 1,
+      "created_at": "2026-11-24T07:36:34.768779+00:00",
+      "updated_at": "2026-11-24T07:36:34.768779+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 2,
+      "created_at": "2026-11-24T07:39:37.051816+00:00",
+      "updated_at": "2026-11-24T07:39:37.051816+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 3,
+      "created_at": "2026-11-24T07:40:02.859818+00:00",
+      "updated_at": "2026-11-24T07:40:02.859818+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 4,
+      "created_at": "2026-11-24T07:40:12.522547+00:00",
+      "updated_at": "2026-11-24T07:40:12.522547+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 5,
+      "created_at": "2026-11-24T07:40:31.815360+00:00",
+      "updated_at": "2026-11-24T07:40:31.815360+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 6,
+      "created_at": "2026-11-24T07:41:14.717018+00:00",
+      "updated_at": "2026-11-24T07:41:14.717018+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 7,
+      "created_at": "2026-11-24T07:44:05.157382+00:00",
+      "updated_at": "2026-11-24T07:44:05.157382+00:00"
+    },
+    {
+      "name": "None",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 8,
+      "created_at": "2026-11-24T07:44:05.217737+00:00",
+      "updated_at": "2026-11-24T07:44:05.217737+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 9,
+      "created_at": "2026-11-24T07:44:31.232281+00:00",
+      "updated_at": "2026-11-24T07:44:31.232281+00:00"
+    },
+    {
+      "name": "机械键盘",
+      "description": "青轴，87 键",
+      "price": 299.0,
+      "category": "tool",
+      "stock": 5,
+      "id": 11,
+      "created_at": "2026-11-28T08:17:56.978485+00:00",
+      "updated_at": "2026-11-28T08:17:56.978485+00:00"
+    },
+    {
+      "name": "查理九世",
+      "description": "",
+      "price": 19.9,
+      "category": "book",
+      "stock": 100,
+      "id": 12,
+      "created_at": "2026-12-03T08:04:03.732162+00:00",
+      "updated_at": "2026-12-03T08:04:03.732162+00:00"
+    }
+  ]
+}

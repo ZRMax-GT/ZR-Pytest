@@ -1,0 +1,30 @@
+# data/api/files.yaml
+upload:                         # D1，multipart，字段名必须是 file，超 5MB → 413
+  method: POST
+  path: /api/files
+  auth: true
+  multipart_field: file
+
+list:                           # D2，无分页
+  method: GET
+  path: /api/files
+  auth: false
+
+meta:                           # D3，不存在 → 404
+  method: GET
+  path: /api/files/{file_id}
+  auth: false
+  path_params: [file_id]
+
+download:                       # D4，二进制流，Content-Disposition 带 filename
+  method: GET
+  path: /api/files/{file_id}/download
+  auth: false
+  path_params: [file_id]
+
+delete:                         # D5，成功 204
+  method: DELETE
+  path: /api/files/{file_id}
+  auth: true
+  path_params: [file_id]
+  no_body: true

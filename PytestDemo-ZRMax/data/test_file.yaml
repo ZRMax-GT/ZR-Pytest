@@ -1,0 +1,111 @@
+get_file:
+  path: /api/files
+  method: GET
+  cases:
+    - case_id: files_001
+      title: 获取已上传文件列表
+      auth: false
+      severity: normal
+      request: {}
+      expected:
+        status_code: 200
+        json_type:
+          total: int
+          items: list
+        json_fields:
+          total: ">= 0"
+
+
+add_file:
+  path: /api/files
+  method: POST
+  cases:
+    - case_id: add_files_001
+      title: 上传文件成功
+      auth: true
+      severity: normal
+      request: {
+        upload_file: use_datar.csv,
+        file_field: file
+      }
+      expected:
+        status_code: 201
+        json_type:
+          id: str
+          filename: str
+          size: int
+          sha256: str
+        json_fields:
+          size: "> 0"
+          filename: use_datar.csv
+    - case_id: add_files_002
+      title: 表单缺少 file 字段
+      auth: true
+      severity: normal
+      request: {}
+      expected:
+        status_code: 422
+
+delete_file:
+  path: /api/files/{file_id}
+  method: DELETE
+  cases:
+    - case_id: delete_files_001
+      title: 删除文件成功
+      auth: true
+      severity: normal
+      request: {}
+      path_params: { "file_id": a725507308a0 }  # 删除的文件是 testfile.txt
+      expected:
+        status_code: 204
+    - case_id: delete_files_002
+      title: 未携带有效 token
+      auth: false
+      severity: normal
+      request: {}
+      path_params: { "file_id": a725507308a0 }
+      expected:
+        status_code: 401
+
+download_file:
+  path: /api/files/{file_id}/download
+  method: GET
+  cases:
+    - case_id: download_files_001
+      title: 下载成功，字节流 sha256 与上传返回一致
+      auth: false
+      severity: normal
+      request: {}
+      path_params: { "file_id": "{ok_file_id}" }
+      expected:
+        status_code: 200
+        headers:
+          Content-Type: "{ok_content_type}"
+          Content-Disposition: not_empty
+        content_disposition: "attachment"
+        sha256: "{ok_sha256}"
+
+    - case_id: download_files_002
+      title: 文件不存在返回 404
+      auth: false
+      severity: normal
+      request: {}
+      path_params: { "file_id": "notexist" }
+      expected:
+        status_code: 404
+        json_fields:
+          code: 404
+        message: "文件 notexist 不存在"
+
+    - case_id: download_files_003
+      title: 元信息在但实体丢失返回 404
+      auth: false
+      severity: normal
+      request: {}
+      path_params: { "file_id": "{lost_file_id}" }
+      expected:
+        status_code: 404
+        json_fields:
+          code: 404
+        message: "文件 {lost_file_id} 的实体已丢失"
+

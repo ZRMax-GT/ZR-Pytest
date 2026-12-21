@@ -1,0 +1,231 @@
+# data/items.yaml
+create_item:
+  path: /api/items
+  method: POST
+  cases:
+    - case_id: item_001
+      title: 创建条目
+      auth: true
+      severity: normal
+      request:
+        json:
+          name: "查理九世6"
+          price: 20.9
+          category: "book"
+          stock: 100
+      extract:
+        item_id: "id"                      # ← 提取自增 id
+      expected:
+        status_code: 201
+        json_fields:
+          name: "查理九世6"
+          price: 20.9
+          category: "book"
+
+    - case_id: item_002
+      title: price 超上限 422
+      auth: true
+      severity: normal
+      request:
+        json:
+          name: "x"
+          price: 100001
+      expected:
+        status_code: 422
+
+# 批量创建条目测试数据
+create_items:
+  path: /api/items/batch        # 注意：批量创建是独立路径
+  method: POST
+  cases:
+    - case_id: batch_001
+      title: 批量创建 3 条，返回 201
+      auth: true
+      severity: normal
+      request:
+        json:
+          items:                # ← 请求体里的数组，这才是"一组数据"
+            - name: "商品A"
+              price: 9.9
+              category: "book"
+              stock: 5
+            - name: "商品B"
+              price: 19.9
+              category: "food"
+              stock: 10
+            - name: "商品C"
+              price: 29.9
+              category: "tool"
+              stock: 3
+      expected:
+        status_code: 201
+        json_fields:
+          "0.name": "商品A"     # 响应是数组，用列表索引取值
+          "2.category": "tool"
+    - case_id: batch_002
+      title: 超过 50 条返回 422
+      auth: true
+      request:
+        json:
+          items: []             # 空数组违反 minItems: 1 → 422
+      expected:
+        status_code: 422
+
+
+
+
+get_item:
+  path: /api/items/{item_id}              # ← 路径参数模板
+  method: GET
+  cases:
+    - case_id: get_001
+      title: 按 id 查询
+      auth: false
+      severity: normal
+      request: {}
+      path_params: {"item_id": 1}
+      expected:
+        status_code: 200
+        json_fields:
+          id: 1
+          name: "机械键盘"
+
+
+categories_item:
+  path: /api/items/meta/categories
+  method: GET
+  cases:
+    - case_id: meta_001
+      title: 分类枚举返回固定 4 项，且值精确匹配
+      auth: false
+      severity: normal
+      request: {}
+      expected:
+        status_code: 200
+        json_type:
+          categories: list
+        json_fields:
+          categories: [['book', 'food', 'tool', 'other', 'electronics']]
+        headers:
+          X-Request-ID: not_empty
+
+
+list_item:
+  path: /api/items
+  method: GET
+  cases:
+    - case_id: list_001
+      title: 搜索 所有的book类条目
+      auth: false
+      severity: normal
+      request:
+        params:
+          category: book
+      expected:
+        status_code: 200
+        json_type:
+          items: list
+    - case_id: list_002
+      title: 搜索 所有的tool类条目
+      auth: false
+      severity: normal
+      request:
+        params:
+          category: tool
+      expected:
+        status_code: 200
+        json_type:
+          items: list
+    - case_id: list_003
+      title: 搜索 所有的food类条目
+      auth: false
+      severity: normal
+      request:
+        params:
+          category: food
+      expected:
+        status_code: 200
+        json_type:
+          items: list
+    - case_id: list_004
+      title: 搜索 所有的keyword为 机器键盘 的条目
+      auth: false
+      severity: normal
+      request:
+        params:
+          keyword: 机器键盘
+      expected:
+        status_code: 200
+        json_type:
+          items: list
+    - case_id: list_005
+      title: 搜索 所有的tool类的 keyword为 机器键盘 的条目
+      auth: false
+      severity: normal
+      request:
+        params:
+          category: tool
+          keyword: 机器键盘
+      expected:
+        status_code: 200
+        json_type:
+          items: list
+
+
+
+delete_item:
+  path: /api/items/{item_id}
+  method: DELETE
+  cases:
+    - case_id: del_001
+      title: 删除后返回 204 无 body
+      auth: true
+      severity: normal
+      request: {}
+      path_params: {"item_id": 1}
+      expected:
+        status_code: 204                   # 204 无 body，只断言状态码
+
+update_item_put:
+  path: /api/items/{item_id}
+  method: PUT
+  cases:
+    - case_id: put_001
+      title: 按 id 全量修改
+      auth: true
+      severity: normal
+      path_params: {"item_id": 2}
+      request:
+        json:
+          name: "new商品"
+          price: 999
+          category: "book"
+          stock: 15
+#      extract:
+#        item_id: "id"                      # ← 提取自增 id
+      expected:
+        status_code: 200
+        json_fields:
+          price: 999
+          category: "book"
+          stock: 15
+
+
+update_by_patch:
+  path: /api/items/{item_id}
+  method: PATCH
+  cases:
+    - case_id: patch_001
+      title: 按 id 非全量修改
+      auth: true
+      severity: normal
+      path_params: {"item_id": 2}
+      request:
+        json:
+          stock: 12
+#      extract:
+#        item_id: "id"                      # ← 提取自增 id
+      expected:
+        status_code: 200
+        json_fields:
+          stock: 12

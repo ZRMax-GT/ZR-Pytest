@@ -1,0 +1,130 @@
+{
+  "files": [
+    {
+      "id": "e69c4559ad6a",
+      "filename": "sample.txt",
+      "stored_name": "e69c4559ad6a_sample.txt",
+      "size": 4,
+      "content_type": "text/plain",
+      "sha256": "92e7dd7306dbdd412c8d6b626b7c808f0c3fc692c9297aedf047ae918b11be58",
+      "uploaded_at": "2026-12-03T13:19:19.985463+00:00"
+    },
+    {
+      "id": "a725507308a0",
+      "filename": "testfile.txt",
+      "stored_name": "a725507308a0_testfile.txt",
+      "size": 31,
+      "content_type": "text/plain",
+      "sha256": "f5fde7c3e6ed2d4dd1c09a710c52f65c4a63509545b83ee4d0bbe53caed878e4",
+      "uploaded_at": "2026-12-03T13:40:50.576160+00:00"
+    },
+    {
+      "id": "9c8cc0daaba4",
+      "filename": "use_datar.csv",
+      "stored_name": "9c8cc0daaba4_use_datar.csv",
+      "size": 31,
+      "content_type": "application/vnd.ms-excel",
+      "sha256": "b6e63338a5979847a55d2d3434fd99ad18c6500d59b048c5314d49045fd910c6",
+      "uploaded_at": "2026-12-04T02:18:19.853413+00:00"
+    },
+    {
+      "id": "08ac49448628",
+      "filename": "use_datar.csv",
+      "stored_name": "08ac49448628_use_datar.csv",
+      "size": 31,
+      "content_type": "application/vnd.ms-excel",
+      "sha256": "b6e63338a5979847a55d2d3434fd99ad18c6500d59b048c5314d49045fd910c6",
+      "uploaded_at": "2026-12-04T02:18:19.920225+00:00"
+    },
+    {
+      "id": "0bd3497cddde",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "0bd3497cddde_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-10T08:46:22.997030+00:00"
+    },
+    {
+      "id": "2ec3be108a3e",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "2ec3be108a3e_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-10T08:57:42.097206+00:00"
+    },
+    {
+      "id": "ec9f29e1a716",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "ec9f29e1a716_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-10T08:58:18.124698+00:00"
+    },
+    {
+      "id": "e59fd44daf2b",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "e59fd44daf2b_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-10T08:59:48.175808+00:00"
+    },
+    {
+      "id": "e511a70a2c5d",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "e511a70a2c5d_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-11T02:45:42.292519+00:00"
+    },
+    {
+      "id": "4b7403d2f920",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "4b7403d2f920_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-11T02:47:11.322138+00:00"
+    },
+    {
+      "id": "092f3378646a",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "092f3378646a_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-11T02:47:59.033485+00:00"
+    },
+    {
+      "id": "e5c46083ec61",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "e5c46083ec61_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-11T02:48:46.936834+00:00"
+    },
+    {
+      "id": "453cd6069c08",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "453cd6069c08_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-11T02:55:45.742977+00:00"
+    },
+    {
+      "id": "6f019ce5b054",
+      "filename": "create_in_fixture.txt",
+      "stored_name": "6f019ce5b054_create_in_fixture.txt",
+      "size": 23,
+      "content_type": "text/plain",
+      "sha256": "120232bbe2648b5c2c29dddc9efb50e0b2c141dfad5c9ee5fc336fdfd0f78a58",
+      "uploaded_at": "2026-12-11T07:06:29.685144+00:00"
+    }
+  ]
+}

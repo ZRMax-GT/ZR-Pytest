@@ -1,0 +1,25 @@
+# 虚拟环境 / IDE
+.venv/
+.idea/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 测试产物
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+report.html
+allure-results/
+allure-report/
+
+# 自检 / 调试临时脚本
+verify_range.ps1
+
+# 本地数据与压测产物（data/items.json、data/files.json 保留空骨架，上传实体不入库）
+data/files/
+*.jtl
+*.log

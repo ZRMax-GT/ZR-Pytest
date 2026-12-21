@@ -1,0 +1,91 @@
+# data/auth.yaml
+register:
+  path: /api/auth/register
+  method: POST
+  cases:
+    - case_id: reg_001
+      title: 正常注册
+      severity: critical
+      request:
+        json:
+          username: "user_zzr"      # ← loader 替换为时间戳，保证每次唯一
+          password: "Pass123456"
+      extract:
+        username: "username"              # ← 提取响应字段到上下文，供后续用例用
+      expected:
+        status_code: 201
+        json_fields:
+          username: "user_zzr"      # 同一次运行内一致
+        elapsed_lt: 2
+
+    - case_id: reg_002
+      title: 用户名超长 422
+      severity: normal
+      request:
+        json:
+          username: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          password: "Pass123456"
+      expected:
+        status_code: 422
+        json_fields:
+          detail.0.type: "string_too_long"
+
+    - case_id: reg_003
+      title: 缺少必填字段 422
+      severity: minor
+      request:
+        json:
+          password: "Pass123456"
+      expected:
+        status_code: 422
+
+login:
+  path: /api/auth/login
+  method: POST
+  cases:
+    - case_id: login_001
+      title: 正常登录
+      severity: normal
+      request:
+        json:
+          username: "zzr"   # ← 引用注册用例提取的数据
+          password: "zzr123"
+      extract:
+        token: "access_token"
+        expires_in: "expires_in"
+      expected:
+        status_code: 200
+        json_fields:
+          token_type: "bearer"
+          expires_in: "> 0"
+          access_token: "not_null"
+
+    - case_id: login_002
+      title: 密码错误 401
+      severity: normal
+      request:
+        json:
+          username: "zzr"
+          password: "wrong"
+      expected:
+        status_code: 401
+
+me:
+  path: /api/auth/me
+  method: GET
+  auth: true                                # ← 标记该组用 token
+  cases:
+    - case_id: me_001
+      title: token 换当前用户名
+      request: {}
+      expected:
+        status_code: 200
+        json_fields:
+          username: "${reg_001.username}"
+
+    - case_id: me_002
+      title: 无 token 401
+      request: {}
+      no_auth: true                          # ← 单条覆盖：这条故意不带 token
+      expected:
+        status_code: 401

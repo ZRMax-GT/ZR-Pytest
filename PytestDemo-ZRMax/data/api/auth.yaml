@@ -1,0 +1,40 @@
+# data/api/auth.yaml —— 用户与认证模块 API 契约
+# 来源：docs/接口文档.md §4.2（16 条路径中认证相关 6 个操作）
+
+register:                       # B1 注册
+  method: POST
+  path: /api/auth/register
+  auth: false
+  body:                         # username: 1~32字, password: 1~64字
+    required: [username, password]
+
+login:                          # B2 换 token
+  method: POST
+  path: /api/auth/login
+  auth: false
+  body:
+    required: [username, password]
+
+me:                             # B3 验证 token
+  method: GET
+  path: /api/auth/me
+  auth: true
+
+change_password:                # B4 改密
+  method: POST
+  path: /api/auth/change-password
+  auth: true
+  body:
+    required: [old_password, new_password]
+
+delete_me:                      # B5 注销账号（204 无响应体）
+  method: DELETE
+  path: /api/auth/me
+  auth: true
+  no_body: true
+
+logout:                         # B6 退出登录（204 无响应体）
+  method: POST
+  path: /api/auth/logout
+  auth: true
+  no_body: true

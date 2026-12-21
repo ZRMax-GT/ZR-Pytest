@@ -1,0 +1,22 @@
+# 批量创建条目数据
+items:
+  - name: "ATK a9"
+    price: 99
+    category: "electronics"
+    stock: 999
+  - name: "狼途 F87 pro"
+    price: 149
+    category: "electronics"
+    stock: 1999
+  - name: "机械革命 蛟龙 16K"
+    price: 6299
+    category: "electronics"
+    stock: 2591
+  - name: "为人降临, 我是全场唯一预言家!"
+    price: 6
+    category: "book"
+    stock: 9999
+  - name: "超人牌扳手"
+    price: 19
+    category: "tool"
+    stock: 2998
