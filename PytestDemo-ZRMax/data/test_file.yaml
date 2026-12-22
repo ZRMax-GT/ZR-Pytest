@@ -80,7 +80,7 @@ download_file:
       expected:
         status_code: 200
         headers:
-          Content-Type: "{ok_content_type}"
+          Content-Type: "text/csv; charset=utf-8"
           Content-Disposition: not_empty
         content_disposition: "attachment"
         sha256: "{ok_sha256}"
