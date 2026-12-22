@@ -48,23 +48,32 @@ jobs:
         working-directory: PytestDemo-ZRMax
         run: pytest testcases -m smoke --alluredir=report/allure-results -v -rA
 
-      - name: Prepare allure environment & history dir
+      - name: Prepare allure environment
         run: |
-          mkdir -p PytestDemo-ZRMax/report/allure-results/history
+          mkdir -p PytestDemo-ZRMax/report/allure-results
           cat > PytestDemo-ZRMax/report/allure-results/environment.properties << 'EOF'
           Host=FastAPIProject (CI)
           Environment=GitHub Actions / ubuntu-latest
           Browser=API (requests)
           EOF
 
-      - name: Restore allure history from cache
+      # 统一把历史缓存到 allure-history 目录，恢复和保存都用这个路径
+      - name: Cache allure history
         if: always()
-        uses: actions/cache/restore@v4
+        uses: actions/cache@v4
         with:
-          path: PytestDemo-ZRMax/report/allure-results/history
+          path: allure-history
           key: allure-history-${{ github.run_id }}
           restore-keys: |
             allure-history-
+
+      - name: Copy restored history into results
+        if: always()
+        run: |
+          mkdir -p PytestDemo-ZRMax/report/allure-results/history
+          if [ -d allure-history ]; then
+            cp -r allure-history/. PytestDemo-ZRMax/report/allure-results/history/ || true
+          fi
 
       - name: Generate Allure report (Allure 2)
         if: always()
@@ -74,18 +83,13 @@ jobs:
             -o allure-report \
             --clean
 
-      - name: Ensure history dir exists for cache
+      - name: Update history cache dir
         if: always()
         run: |
-          mkdir -p allure-report/history
-          ls -la allure-report/history
-
-      - name: Save allure history to cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: allure-report/history
-          key: allure-history-${{ github.run_id }}
+          mkdir -p allure-history
+          if [ -d allure-report/history ]; then
+            cp -r allure-report/history/. allure-history/ || true
+          fi
 
       - name: Upload pages artifact
         if: always()
