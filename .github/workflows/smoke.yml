@@ -1,14 +1,45 @@
-- name: Start FastAPI app
-  working-directory: FastAPIProject
-  run: |
-    nohup python -m uvicorn main:app --host 127.0.0.1 --port 8000 > server.log 2>&1 &
-    for i in $(seq 1 30); do
-      if curl -s http://127.0.0.1:8000/api/health > /dev/null; then
-        echo "Service is up"
-        exit 0
-      fi
-      sleep 1
-    done
-    echo "=== server.log ==="
-    cat server.log
-    exit 1
+name: Smoke Test
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        working-directory: FastAPIProject
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Start FastAPI app
+        working-directory: FastAPIProject
+        run: |
+          nohup python -m uvicorn main:app --host 127.0.0.1 --port 8000 > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s http://127.0.0.1:8000/api/health > /dev/null; then
+              echo "Service is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "=== server.log ==="
+          cat server.log
+          exit 1
+
+      - name: Run smoke tests
+        working-directory: PytestDemo-ZRMax
+        run: |
+          pip install pytest allure-pytest requests pyyaml
+          pytest testcases --api-base-url=http://127.0.0.1:8000 -m smoke -v
