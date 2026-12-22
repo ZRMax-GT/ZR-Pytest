@@ -66,13 +66,19 @@ jobs:
           restore-keys: |
             allure-history-
 
-      - name: Generate Allure report
+      - name: Generate Allure report (Allure 2)
         if: always()
-        run: >-
-          npx -y allure@latest generate
-          PytestDemo-ZRMax/report/allure-results
-          -o allure-report
-          --clean
+        run: |
+          npx -y allure-commandline@2.32.2 generate \
+            PytestDemo-ZRMax/report/allure-results \
+            -o allure-report \
+            --clean
+
+      - name: Ensure history dir exists for cache
+        if: always()
+        run: |
+          mkdir -p allure-report/history
+          ls -la allure-report/history
 
       - name: Save allure history to cache
         if: always()
