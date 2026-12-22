@@ -42,4 +42,4 @@ jobs:
         working-directory: PytestDemo-ZRMax
         run: |
           pip install pytest allure-pytest requests pyyaml
-          pytest testcases --api-base-url=http://127.0.0.1:8000 -m smoke -v
+          pytest testcases -m smoke -v
