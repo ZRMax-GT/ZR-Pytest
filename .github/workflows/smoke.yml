@@ -5,6 +5,11 @@ on:
     branches: [ "**" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -39,49 +44,35 @@ jobs:
           cat server.log
           exit 1
 
-      - name: Prepare allure history & environment
-        run: |
-          mkdir -p PytestDemo-ZRMax/report/allure-results/history
-          cat > PytestDemo-ZRMax/report/allure-results/environment.properties << 'EOF'
-          Host=FastAPIProject (CI)
-          Environment=GitHub Actions / ubuntu-latest
-          Browser=API (requests)
-          EOF
-
-      - name: Download allure history
-        if: always()
-        uses: actions/download-artifact@v4
-        with:
-          name: allure-history
-          path: PytestDemo-ZRMax/report/allure-results/history
-        continue-on-error: true
-
       - name: Run smoke tests
         working-directory: PytestDemo-ZRMax
         run: pytest testcases -m smoke --alluredir=report/allure-results -v -rA
 
-      - name: Generate Allure report
+      - name: Load Allure history from gh-pages
         if: always()
-        run: >
-          npx -y allure@latest generate
-          PytestDemo-ZRMax/report/allure-results
-          -o allure-report --clean
-          --history-dir=PytestDemo-ZRMax/report/allure-results/history
-          --report-url=https://zrmax-gt.github.io/ZR-Pytest/
-
-      - name: Save allure history
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: allure-history
-          path: allure-report/history
         continue-on-error: true
-
-      - name: Upload pages artifact
-        if: always()
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/checkout@v4
         with:
-          path: allure-report
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Build Allure report with history
+        if: always()
+        uses: simple-elf/allure-report-action@v1.15
+        with:
+          allure_results: PytestDemo-ZRMax/report/allure-results
+          gh_pages: gh-pages
+          allure_report: allure-report
+          allure_history: allure-history
+
+      - name: Publish Allure report to GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history
+          keep_files: true
 
       - name: Upload server log
         if: always()
@@ -91,17 +82,3 @@ jobs:
           path: FastAPIProject/server.log
           if-no-files-found: ignore
           retention-days: 7
-
-
-  deploy-report:
-    needs: smoke
-    if: always()
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
