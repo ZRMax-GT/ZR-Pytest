@@ -55,6 +55,9 @@ def _upload_with_bytes(client, filename: str, content: bytes) -> dict:
 
 
 def _locate_blob(file_id: str) -> Path:
+    candidates = sorted(str(p) for p in FILES_STORE_DIR.parent.rglob("*") if p.is_file())
+    print(f"\n[diag] FILES_STORE_DIR = {FILES_STORE_DIR}")
+    print(f"[diag] 上级目录全部文件: {candidates[:20]}")
     """定位实体文件：先按 id 直取，再退化为模糊匹配（兼容带后缀/分目录的存储实现）"""
     direct = FILES_STORE_DIR / file_id
     if direct.is_file():

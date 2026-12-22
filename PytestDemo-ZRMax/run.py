@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 from common.logger import setup_logging
+from app.config import get_settings
 
 # ============================ 路径配置 ============================
 BASE_DIR = Path(__file__).resolve().parent
@@ -141,4 +142,5 @@ def main():
 
 
 if __name__ == "__main__":
+    print(f"[diag] 服务端 data_dir = {get_settings().data_dir}")
     main()
