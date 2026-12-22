@@ -39,6 +39,23 @@ jobs:
           cat server.log
           exit 1
 
+      - name: Prepare allure history & environment
+        run: |
+          mkdir -p PytestDemo-ZRMax/report/allure-results/history
+          cat > PytestDemo-ZRMax/report/allure-results/environment.properties << 'EOF'
+          Host=FastAPIProject (CI)
+          Environment=GitHub Actions / ubuntu-latest
+          Browser=API (requests)
+          EOF
+
+      - name: Download allure history
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: allure-history
+          path: PytestDemo-ZRMax/report/allure-results/history
+        continue-on-error: true
+
       - name: Run smoke tests
         working-directory: PytestDemo-ZRMax
         run: pytest testcases -m smoke --alluredir=report/allure-results -v -rA
@@ -46,6 +63,14 @@ jobs:
       - name: Generate Allure report
         if: always()
         run: npx -y allure-commandline generate PytestDemo-ZRMax/report/allure-results -o allure-report --clean
+
+      - name: Save allure history
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-history
+          path: allure-report/history
+        continue-on-error: true
 
       - name: Upload pages artifact
         if: always()
