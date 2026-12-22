@@ -24,7 +24,7 @@ class DataSnapshot:
 
     def snapshot(self):
         """备份当前数据（setup 阶段调用）"""
-        self.backup_dir.mkdir(exist_ok=True)
+        self.backup_dir.mkdir(parents=True,exist_ok=True)
         for f in self.file_paths:
             if not f.is_file():  # 目录/不存在的路径直接跳过并报警
                 print(f"[snapshot] 警告: {f} 不是文件，跳过")

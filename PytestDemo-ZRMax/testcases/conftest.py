@@ -23,13 +23,13 @@ ini = rdata.load_ini(Path(__file__).parent.parent / "config" / "setting.ini")["h
 
 def _rebase(p: str) -> str:
     path = Path(p)
-    if path.is_absolute():
-        # 取原路径中 FastAPIProject 之后的部分，重新拼锚点
-        parts = path.parts
-        if "FastAPIProject" in parts:
-            idx = parts.index("FastAPIProject")
-            return str(FASTAPI_ROOT.joinpath(*parts[idx + 1:]))
+    # Windows 盘符路径（D:/...）在 Linux 上 is_absolute() 为 False，
+    # 所以不能只看 is_absolute，要看路径里是否包含 FastAPIProject 锚点
+    if "FastAPIProject" in path.parts:
+        idx = path.parts.index("FastAPIProject")
+        return str(FASTAPI_ROOT.joinpath(*path.parts[idx + 1:]))
     return str(path)
+
 
 
 BACKUP_JSON_LIST = [_rebase(p) for p in ast.literal_eval(ini["backup_manager_json_list"])]
