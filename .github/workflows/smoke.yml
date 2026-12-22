@@ -22,7 +22,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest allure-pytest requests pyyaml pytest-html
+          pip install pytest allure-pytest requests pyyaml
 
       - name: Start FastAPI app
         working-directory: FastAPIProject
@@ -41,16 +41,39 @@ jobs:
 
       - name: Run smoke tests
         working-directory: PytestDemo-ZRMax
-        run: |
-          pytest testcases -m smoke --alluredir=report/allure-results --html=report/report.html --self-contained-html -v -rA
+        run: pytest testcases -m smoke --alluredir=report/allure-results -v -rA
 
-      - name: Upload test report
+      - name: Generate Allure report
+        if: always()
+        run: npx -y allure-commandline generate PytestDemo-ZRMax/report/allure-results -o allure-report --clean
+
+      - name: Upload allure report for Pages
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report-${{ github.run_number }}
-          path: |
-            PytestDemo-ZRMax/report/
-            FastAPIProject/server.log
+          name: allure-pages
+          path: allure-report/
+
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log-${{ github.run_number }}
+          path: FastAPIProject/server.log
           if-no-files-found: ignore
           retention-days: 7
+
+  deploy-report:
+    needs: smoke
+    if: always()
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: allure-pages
