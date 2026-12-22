@@ -20,6 +20,7 @@ allure-report/
 verify_range.ps1
 
 # 本地数据与压测产物（data/items.json、data/files.json 保留空骨架，上传实体不入库）
-data/files/
+data/files/*
+!data/files/.gitkeep
 *.jtl
 *.log
