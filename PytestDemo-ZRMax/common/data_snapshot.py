@@ -66,20 +66,4 @@ class DataSnapshot:
         return False
 
 
-if __name__ == "__main__":
-    import requests
-    with DataSnapshot(
-        file_paths=[
-            r"D:\DTools\PythonWorkSpaces\FastAPIProject\data\items.json",
-            r"D:\DTools\PythonWorkSpaces\FastAPIProject\data\files.json",
-        ],
-        dirs=[r"D:\DTools\PythonWorkSpaces\FastAPIProject\data\files"],
-    ):
-        resp = requests.post("http://127.0.0.1:8000/api/auth/login",
-                             json={"username": "admin", "password": "admin123"})
-        token = resp.json()["access_token"]
-        requests.post("http://127.0.0.1:8000/items",
-                      headers={"Authorization": f"Bearer {token}"},
-                      json={"name": "临时数据", "price": 1})
-        print("测试操作完成")
-    print("数据已还原")
+

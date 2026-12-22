@@ -16,11 +16,24 @@ from datetime import datetime
 
 
 rdata = ReadFileData()
+FASTAPI_ROOT = Path(__file__).resolve().parent.parent.parent / "FastAPIProject"
 ini = rdata.load_ini(Path(__file__).parent.parent / "config" / "setting.ini")["host"]
-BACKUP_JSON_LIST = ast.literal_eval(ini["backup_manager_json_list"])
-BACKUP_DIRS_LIST = ast.literal_eval(ini["backup_manager_dirs_list"])
+# BACKUP_JSON_LIST = ast.literal_eval(ini["backup_manager_json_list"])
+# BACKUP_DIRS_LIST = ast.literal_eval(ini["backup_manager_dirs_list"])
+
+def _rebase(p: str) -> str:
+    path = Path(p)
+    if path.is_absolute():
+        # 取原路径中 FastAPIProject 之后的部分，重新拼锚点
+        parts = path.parts
+        if "FastAPIProject" in parts:
+            idx = parts.index("FastAPIProject")
+            return str(FASTAPI_ROOT.joinpath(*parts[idx + 1:]))
+    return str(path)
 
 
+BACKUP_JSON_LIST = [_rebase(p) for p in ast.literal_eval(ini["backup_manager_json_list"])]
+BACKUP_DIRS_LIST = [_rebase(d) for d in ast.literal_eval(ini["backup_manager_dirs_list"])]
 
 @pytest.fixture(scope="session")
 def auth_client(client):
@@ -34,6 +47,7 @@ def auth_client(client):
 
     yield client
     # 抹除 token
+    client.post("/api/auth/logout", auth=True)
     client.clear_token()
 
 
@@ -45,21 +59,21 @@ def client():
 
 
 
-@pytest.fixture(scope="session")
-def client():
-    c = ApiClient(api_root_url="http://127.0.0.1:8000", timeout=5)
-    yield c
-    c.session.close()
+# @pytest.fixture(scope="session")
+# def client():
+#     c = ApiClient(api_root_url="http://127.0.0.1:8000", timeout=5)
+#     yield c
+#     c.session.close()
 
-@pytest.fixture(scope="session")
-def auth_client(client):
-    """client 基础上登录 admin，获得 token"""
-    resp = client.post("/api/auth/login",
-                       json={"username": "admin", "password": "admin123"})
-    assert resp.status_code == 200, f"login failed: {resp.text}"
-    yield client
-    client.post("/api/auth/logout", auth=True)
-    client.clear_token()
+# @pytest.fixture(scope="session")
+# def auth_client(client):
+#     """client 基础上登录 admin，获得 token"""
+#     resp = client.post("/api/auth/login",
+#                        json={"username": "admin", "password": "admin123"})
+#     assert resp.status_code == 200, f"login failed: {resp.text}"
+#     yield client
+#     client.post("/api/auth/logout", auth=True)
+#     client.clear_token()
 
 
 

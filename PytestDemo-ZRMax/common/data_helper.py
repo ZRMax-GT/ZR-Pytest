@@ -62,10 +62,3 @@ class ReadFileData:
 data = ReadFileData()
 
 
-if __name__ == '__main__':
-    print("===== yaml =====")
-    print(data.load_yaml("TEMP_TEST_DATA/config.yaml"))
-    print("===== json =====")
-    print(data.load_json("TEMP_TEST_DATA/config.json"))
-    print("===== ini =====")
-    print(data.load_ini("TEMP_TEST_DATA/config.ini"))
