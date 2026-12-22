@@ -47,12 +47,11 @@ jobs:
         if: always()
         run: npx -y allure-commandline generate PytestDemo-ZRMax/report/allure-results -o allure-report --clean
 
-      - name: Upload allure report for Pages
+      - name: Upload pages artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: allure-pages
-          path: allure-report/
+          path: allure-report
 
       - name: Upload server log
         if: always()
@@ -75,5 +74,3 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: allure-pages
