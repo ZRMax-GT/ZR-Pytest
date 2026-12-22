@@ -62,7 +62,12 @@ jobs:
 
       - name: Generate Allure report
         if: always()
-        run: npx -y allure-commandline@2.32.2 generate PytestDemo-ZRMax/report/allure-results -o allure-report --clean
+        run: >
+          npx -y allure@latest generate
+          PytestDemo-ZRMax/report/allure-results
+          -o allure-report --clean
+          --history-dir=PytestDemo-ZRMax/report/allure-results/history
+          --report-url=https://zrmax-gt.github.io/ZR-Pytest/
 
       - name: Save allure history
         if: always()
