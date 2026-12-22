@@ -36,7 +36,8 @@ BACKUP_DIRS_LIST = ast.literal_eval(ini["backup_manager_dirs_list"])
 
 
 # 实体存储目录，与 data_backup 里 dirs 保持一致
-FILES_STORE_DIR = Path(ini["files_store_dir"])
+FASTAPI_ROOT = Path(__file__).resolve().parent.parent.parent / "FastAPIProject"
+FILES_STORE_DIR = FASTAPI_ROOT / "data" / "files"
 DOWNLOAD_SAMPLE = "use_datar.csv"          # 复用 add_file 已有的样本，不新增资产
 
 
